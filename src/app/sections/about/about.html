@@ -1,0 +1,64 @@
+<section id="about" class="section">
+    <div class="container about">
+        <div class="copy">
+            <header class="section-head" reveal>
+                <span class="eyebrow">About</span>
+                <h2 class="section-title">Engineer by trade, <span class="gradient-text">learner</span> by nature.</h2>
+            </header>
+
+            <div class="bio">
+                @if (job && role) {
+                    <p reveal>
+                        @if (job.current) {
+                            Hi! ✌️ I'm {{ profile.name.split(' ')[0] }}, currently working as a
+                            <strong>{{ role.title }}</strong> at <strong>{{ job.company }}</strong>{{ stackClause }}.
+                        } @else {
+                            Hi! ✌️ I'm {{ profile.name.split(' ')[0] }}. Most recently I worked as a
+                            <strong>{{ role.title }}</strong> at <strong>{{ job.company }}</strong>.
+                        }
+                    </p>
+                }
+                @for (paragraph of profile.bio; track $index) {
+                    <p reveal [revealDelay]="($index + 1) * 80">{{ paragraph }}</p>
+                }
+            </div>
+
+            <ul class="facts" reveal>
+                <li><app-icon name="map-pin" /> Based in {{ profile.location }}</li>
+                <li><app-icon name="graduation" /> {{ profile.education }}</li>
+                @if (profile.studying) {
+                    <li><app-icon name="book" /> {{ profile.studying }}</li>
+                }
+            </ul>
+
+            <div class="traits" reveal>
+                <h3 class="traits-title">What people get working with me</h3>
+                <ul class="chips">
+                    @for (trait of profile.traits; track trait) {
+                        <li class="chip">{{ trait }}</li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <aside class="side">
+            <figure class="photo" reveal>
+                <img src="images/florence.webp" alt="Paweł looking out over Florence" loading="lazy" />
+                <figcaption><app-icon name="map-pin" /> Florence, Italy</figcaption>
+            </figure>
+
+            <dl class="stats">
+                @for (stat of stats; track stat.label) {
+                    <div class="stat card" reveal [revealDelay]="$index * 100">
+                        <dt>{{ stat.label }}</dt>
+                        <dd>
+                            <span [countUp]="stat.value">{{ stat.value }}</span><span class="gradient-text">{{
+                                stat.suffix
+                            }}</span>
+                        </dd>
+                    </div>
+                }
+            </dl>
+        </aside>
+    </div>
+</section>

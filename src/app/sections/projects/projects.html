@@ -1,0 +1,54 @@
+<section id="projects" class="section">
+    <div class="container">
+        <header class="section-head" reveal>
+            <span class="eyebrow">Projects</span>
+            <h2 class="section-title">Things I've built</h2>
+            <p class="section-lead">
+                Side projects I've made public, where I explore new tools, scratch my own itches, and occasionally catch Pokémon.
+                A few more are still cooking in private.
+            </p>
+        </header>
+
+        <div class="grid">
+            @for (project of projects; track project.name) {
+                <a
+                    class="card project"
+                    [class.featured]="project.featured"
+                    [href]="project.link"
+                    target="_blank"
+                    rel="noopener"
+                    spotlight
+                    reveal
+                    [revealDelay]="($index % 3) * 90">
+                    <div class="media">
+                        <img [src]="project.image" [alt]="project.name" loading="lazy" />
+                    </div>
+                    <div class="body">
+                        <h3>
+                            {{ project.name }}
+                            <app-icon name="arrow-up-right" class="arrow" />
+                        </h3>
+                        <p>{{ project.description }}</p>
+                        <ul class="chips">
+                            @for (tag of project.tags; track tag) {
+                                <li class="chip">{{ tag }}</li>
+                            }
+                        </ul>
+                        <span class="link-label">{{ project.linkLabel }} · {{ project.host }}</span>
+                    </div>
+                </a>
+            }
+
+            <div class="card project private" reveal [revealDelay]="(projects.length % 3) * 90">
+                <div class="media">
+                    <app-icon name="lock" class="lock" />
+                </div>
+                <div class="body">
+                    <h3>More in the works</h3>
+                    <p>I'm building a few more projects in private. They'll show up here once they're ready.</p>
+                    <span class="link-label">Private · coming soon</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

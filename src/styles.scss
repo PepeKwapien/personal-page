@@ -1,16 +1,4 @@
-@import './styles/variables.scss';
-@import './styles/typography.scss';
-@import './styles/mixins.scss';
-@import './styles/utils.scss';
-
-*,
-*::after,
-*::before {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background-color: $body-background;
-}
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/ui';
+@use 'styles/effects';

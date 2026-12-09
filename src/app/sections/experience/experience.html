@@ -1,0 +1,63 @@
+<section id="experience" class="section">
+    <div class="container">
+        <header class="section-head" reveal>
+            <span class="eyebrow">Experience</span>
+            <h2 class="section-title">Where I've worked</h2>
+            <p class="section-lead">My path so far, from intern to senior engineer. Newest first.</p>
+        </header>
+
+        <ol class="timeline">
+            @for (job of jobs; track job.company) {
+                <li class="job" [class.current]="job.current" reveal>
+                    <span class="node" aria-hidden="true"></span>
+
+                    <article class="card job-card" spotlight>
+                        <header class="job-head">
+                            <div class="logo">
+                                <img [src]="job.logo" [alt]="job.company + ' logo'" loading="lazy" width="64" height="64" />
+                            </div>
+                            <div class="job-title">
+                                <h3>
+                                    @if (job.url) {
+                                        <a [href]="job.url" target="_blank" rel="noopener">{{ job.company }}</a>
+                                    } @else {
+                                        {{ job.company }}
+                                    }
+                                </h3>
+                                <p class="job-meta">{{ job.location }} · {{ job.duration }}</p>
+                            </div>
+                            @if (job.current) {
+                                <span class="badge"><span class="badge-dot"></span>Current</span>
+                            }
+                        </header>
+
+                        <ol class="roles" [class.multi]="job.roles.length > 1">
+                            @for (role of job.roles; track role.title) {
+                                <li class="role" [class.current]="role.current">
+                                    <span class="role-name">{{ role.title }}</span>
+                                    <span class="role-period">{{ role.period }} · {{ role.duration }}</span>
+                                </li>
+                            }
+                        </ol>
+
+                        @if (job.highlights?.length) {
+                            <ul class="highlights">
+                                @for (item of job.highlights; track item) {
+                                    <li>{{ item }}</li>
+                                }
+                            </ul>
+                        }
+
+                        @if (job.stack.length) {
+                            <ul class="chips stack" aria-label="Technologies">
+                                @for (tech of job.stack; track tech) {
+                                    <li class="chip">{{ tech }}</li>
+                                }
+                            </ul>
+                        }
+                    </article>
+                </li>
+            }
+        </ol>
+    </div>
+</section>

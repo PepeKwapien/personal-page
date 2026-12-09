@@ -1,0 +1,85 @@
+<section id="top" class="hero" spotlight>
+    <div class="backdrop" aria-hidden="true">
+        <div class="grid"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container hero-inner">
+        <div class="intro">
+            @if (job?.current) {
+                <a class="status rise" href="#experience" style="--d: 0ms">
+                    <span class="live-dot"></span>
+                    Currently at {{ job!.company }}
+                    <app-icon name="arrow-up-right" />
+                </a>
+            }
+
+            <p class="hello rise" style="--d: 80ms">{{ greeting() }}, I'm</p>
+            <h1 class="name rise" style="--d: 140ms">
+                {{ firstName }} <span class="gradient-text">{{ lastName }}</span>
+            </h1>
+            @if (role) {
+                <p class="role rise" style="--d: 220ms">{{ role.title }}</p>
+            }
+            <p class="tagline rise" style="--d: 300ms">{{ profile.tagline }}</p>
+
+            <div class="actions rise" style="--d: 380ms">
+                <a href="#contact" class="btn btn-primary">
+                    Get in touch
+                    <app-icon name="arrow-up-right" class="nudge" />
+                </a>
+                <a href="#projects" class="btn">See my work</a>
+                <span class="divider" aria-hidden="true"></span>
+                @for (social of profile.socials; track social.url) {
+                    <a class="btn btn-icon" [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
+                        <app-icon [name]="social.icon" />
+                    </a>
+                }
+            </div>
+
+            <ul class="facts rise" style="--d: 460ms">
+                <li><app-icon name="map-pin" /> {{ profile.location }}</li>
+                <li><app-icon name="briefcase" /> {{ years }}+ years of experience</li>
+            </ul>
+        </div>
+
+        <div class="portrait rise" style="--d: 200ms">
+            <div class="portrait-frame">
+                <img
+                    src="images/portrait.webp"
+                    [alt]="'Portrait of ' + profile.name"
+                    width="689"
+                    height="730"
+                    fetchpriority="high" />
+            </div>
+            @if (mainStack) {
+                <div class="float-card float-card-1">
+                    <span class="float-label">Main stack</span>
+                    <span class="float-value">{{ mainStack }}</span>
+                </div>
+            }
+            <div class="float-card float-card-2">
+                <span class="float-value gradient-text">{{ years }}+</span>
+                <span class="float-label">years shipping</span>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="Scroll to About">
+        <app-icon name="arrow-down" />
+    </a>
+</section>
+
+<div class="marquee" aria-label="Technologies I work with">
+    <div class="marquee-track">
+        @for (pass of [0, 1]; track pass) {
+            <ul [attr.aria-hidden]="pass === 1 ? 'true' : null">
+                @for (skill of marquee; track skill) {
+                    <li>{{ skill }}</li>
+                }
+            </ul>
+        }
+    </div>
+</div>

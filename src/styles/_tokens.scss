@@ -1,0 +1,37 @@
+:root {
+    color-scheme: dark;
+
+    /* Surfaces */
+    --bg: #08080a;
+    --bg-raised: #0f0f12;
+    --surface: rgb(255 255 255 / 0.025);
+    --surface-hover: rgb(255 255 255 / 0.045);
+    --border: rgb(255 255 255 / 0.08);
+    --border-strong: rgb(255 255 255 / 0.14);
+
+    /* Text */
+    --text: #ededf0;
+    --text-muted: #a1a1aa;
+    --text-dim: #6b6b76;
+
+    /* Accent: the blue → violet of the original page, refined */
+    --accent: #7c8cff;
+    --accent-2: #b48cff;
+    --accent-3: #5cc8ff;
+    --accent-gradient: linear-gradient(110deg, var(--accent-3), var(--accent) 45%, var(--accent-2));
+    --success: #4ade80;
+
+    /* Type */
+    --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+    /* Layout */
+    --container: 1120px;
+    --gutter: clamp(1.25rem, 4vw, 2rem);
+    --section-space: clamp(4rem, 8vw, 6.5rem);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --nav-height: 64px;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

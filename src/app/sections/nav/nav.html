@@ -1,0 +1,20 @@
+<header class="nav" [class.scrolled]="scrolled()">
+    <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Back to top">
+            <span class="brand-mark">PK</span>
+            <span class="brand-name">Paweł Kwapień</span>
+        </a>
+
+        <nav aria-label="Sections">
+            <ul class="links">
+                @for (link of links; track link.id) {
+                    <li>
+                        <a [href]="'#' + link.id" [class.active]="active() === link.id">{{ link.label }}</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+
+        <a href="#contact" class="btn nav-cta" [class.active]="active() === 'contact'">Let's talk</a>
+    </div>
+</header>
