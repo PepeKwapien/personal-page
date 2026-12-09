@@ -29,10 +29,13 @@
                 @if (profile.studying) {
                     <li><app-icon name="book" /> {{ profile.studying }}</li>
                 }
+                @if (profile.languages) {
+                    <li><app-icon name="globe" /> {{ profile.languages }}</li>
+                }
             </ul>
 
             <div class="traits" reveal>
-                <h3 class="traits-title">What people get working with me</h3>
+                <h3 class="traits-title">How I work</h3>
                 <ul class="chips">
                     @for (trait of profile.traits; track trait) {
                         <li class="chip">{{ trait }}</li>

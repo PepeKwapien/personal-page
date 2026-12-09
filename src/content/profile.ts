@@ -13,20 +13,17 @@ export const profile: Profile = {
     ],
     education: 'BSc Computer Science, Wrocław University of Science and Technology',
     studying: 'Studying to become a software architect',
+    languages: 'Fluent in English',
     socials: [
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/pawe%C5%82-kwapie%C5%84-833841222/', icon: 'linkedin' },
         { label: 'GitHub', url: 'https://github.com/PepeKwapien', icon: 'github' }
     ],
     traits: [
-        '🗂️ Organized',
-        '🌎 Fluent in English',
-        '🗣️ Engaging communicator',
-        '🎯 Determined',
-        '👂 Careful listener',
-        '🔐 Trustworthy',
-        '📚 Quick learner',
-        '🤯 Open-minded',
+        '🤝 Reliable',
+        '🗣️ Clear communicator',
         '🧠 Analytical thinker',
+        '🗂️ Organized',
+        '📚 Always learning',
         '👥 Team player'
     ]
 };

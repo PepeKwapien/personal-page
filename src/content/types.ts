@@ -29,6 +29,8 @@ export interface Profile {
     education: string;
     /** What you're studying right now; shown in the About facts. Optional. */
     studying?: string;
+    /** Languages you speak, e.g. 'Fluent in English'; shown in the About facts. Optional. */
+    languages?: string;
     socials: Social[];
     traits: string[];
 }
