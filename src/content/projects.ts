@@ -3,6 +3,15 @@ import { Project } from './types';
 /** Public projects, shown in the order listed. Put the image in `public/projects/`. */
 export const projects: Project[] = [
     {
+        name: 'Encore',
+        description:
+            'Concert alerts for the artists you follow. Encore checks Ticketmaster daily and tells you about shows in the area you choose, and when their tickets go on sale.',
+        image: 'projects/encore.png',
+        link: 'https://encore.kwapien.dev',
+        tags: ['Angular', 'SignalR', 'Redis', 'RabbitMQ', 'Microservices'],
+        wide: true
+    },
+    {
         name: 'TwinkleCards ✨',
         description: 'The best place to create, organize and study from your own collections of flashcards.',
         image: 'projects/twinklecards.png',

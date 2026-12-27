@@ -64,8 +64,10 @@ export interface Project {
     image: string;
     link: string;
     tags: string[];
-    /** Featured projects get a wider card. */
+    /** Featured projects get a wider card. Two fit side by side, so feature an even number. */
     featured?: boolean;
+    /** Spans the full width with the image beside the text. Meant for one project at the top. */
+    wide?: boolean;
 }
 
 export interface SkillGroup {

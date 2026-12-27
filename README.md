@@ -10,7 +10,7 @@ All content lives in [`src/content/`](src/content/). You shouldn't need to touch
 | ---------------------------------------------- | ----------------------------------------------------- |
 | [`profile.ts`](src/content/profile.ts)         | Name, tagline, bio, location, email, socials, traits  |
 | [`experience.ts`](src/content/experience.ts)   | Jobs and roles                                        |
-| [`projects.ts`](src/content/projects.ts)       | Public project cards (`featured: true` makes a card wider) |
+| [`projects.ts`](src/content/projects.ts)       | Public project cards (`featured: true` makes a card wider, `wide: true` makes it full width) |
 | [`skills.ts`](src/content/skills.ts)           | Toolbox groups (`focus: true` + `note` highlights one), also feed the marquee |
 | [`interests.ts`](src/content/interests.ts)     | "Beyond the code" items                               |
 

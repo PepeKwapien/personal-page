@@ -14,6 +14,10 @@
         grid-column: span 3;
     }
 
+    &.wide {
+        grid-column: 1 / -1;
+    }
+
     &:hover {
         transform: translateY(-4px);
         border-color: var(--border-strong);
@@ -123,6 +127,39 @@
     }
 }
 
+/* Full-width card: image on the left, text on the right */
+@media (min-width: 901px) {
+    .wide {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+
+        .media {
+            aspect-ratio: auto;
+            min-height: 260px;
+            margin: 0.5rem;
+
+            img {
+                inset: 3.5rem 5rem;
+                width: calc(100% - 10rem);
+                height: calc(100% - 7rem);
+            }
+        }
+
+        .body {
+            justify-content: center;
+            padding: 2rem 2.25rem;
+
+            h3 {
+                font-size: 1.5rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+    }
+}
+
 .lock {
     font-size: 2.25rem;
     color: var(--accent);
@@ -133,6 +170,14 @@
     .project,
     .project.featured {
         grid-column: span 3;
+    }
+
+    .project.wide {
+        grid-column: 1 / -1;
+
+        .media {
+            aspect-ratio: 16 / 8;
+        }
     }
 }
 

@@ -10,7 +10,7 @@ import { Reveal } from '../../shared/reveal.directive';
         <section id="interests" class="section">
             <div class="container layout">
                 <figure class="photo" reveal>
-                    <img src="images/cat.webp" alt="Paweł holding a black-and-white cat" loading="lazy" />
+                    <img src="images/cat.webp" alt="Paweł relaxing on the couch with a tabby cat" loading="lazy" />
                 </figure>
 
                 <div>
