@@ -15,7 +15,7 @@ export const projects: Project[] = [
         name: 'TwinkleCards ✨',
         description: 'The best place to create, organize and study from your own collections of flashcards.',
         image: 'projects/twinklecards.png',
-        link: 'https://twinklecards.pl',
+        link: 'https://twinklecards.kwapien.dev',
         tags: ['Angular', 'Firebase', 'Serverless', 'Realtime', 'Animations'],
         featured: true
     },
