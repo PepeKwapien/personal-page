@@ -39,7 +39,7 @@ export const projects: Project[] = [
         name: 'PokeWeakness',
         description: 'For those who want to be the very best and learn how to beat… ekhem, catch them all.',
         image: 'projects/pokeweakness.png',
-        link: 'https://github.com/PepeKwapien/PokeWeakness',
+        link: 'https://pokeweakness.kwapien.dev',
         tags: ['Angular', 'Angular Material', 'TypeScript']
     },
     {
